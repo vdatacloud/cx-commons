@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -12,8 +12,9 @@ import {
     operationFromResponse,
     type Operation,
 } from '../src/sdk/operations';
-import { mountOperationStatus, renderOperationStatus, hydrateOperationStatuses } from '../src/sdk/operation-status';
+import { mountOperationStatus, renderOperationStatus, hydrateOperationStatuses, formatElapsed } from '../src/sdk/operation-status';
 import { ApiRequestError } from '../src/sdk/api-client';
+import { registerMessages } from '../src/sdk/i18n';
 
 const raw = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'operation', 'operation.json'), 'utf8'));
 const wire = raw as Record<string, Operation>;
@@ -122,6 +123,41 @@ describe('operation status', () => {
 
         const fr = renderOperationStatus(at('AWAITING_SIGNER', 2), { locale: 'fr' });
         expect(fr.textContent).toContain('En attente d’un signataire');
+    });
+
+    it("shows an app's label for the kind, with its subject", () => {
+        registerMessages({ en: { cx: { operation: { kind: { 'agreement.ratify': 'Ratifying {subject}' } } } } });
+        const n = renderOperationStatus(at('SUBMITTED', 2, { kind: 'agreement.ratify', subject: 'agr-7' }));
+        expect(n.textContent).toContain('Ratifying agr-7');
+    });
+
+    it('shows how long it has run, and ticks while it runs', () => {
+        expect(formatElapsed(8_400)).toBe('8s');
+        expect(formatElapsed(65_000)).toBe('1m 05s');
+        expect(formatElapsed(3_720_000)).toBe('1h 02m');
+
+        const t0 = '2026-11-29T10:00:00Z';
+        const done = renderOperationStatus(at('COMMITTED', 4, { createdAt: t0, updatedAt: '2026-11-29T10:00:12Z' }));
+        expect(done.querySelector('[data-operation-elapsed]')?.textContent).toBe('Took 12s');
+
+        vi.useFakeTimers();
+        try {
+            const host = document.createElement('div');
+            document.body.append(host);
+            // the browser's clock is far off the server's: only the server's timestamps and the time since count
+            vi.setSystemTime(new Date('2030-01-01T00:00:00Z'));
+            const m = mountOperationStatus(host, at('AWAITING_SIGNER', 2, { createdAt: t0, updatedAt: '2026-11-29T10:00:03Z' }),
+                { fetchImpl: () => new Promise<Response>(() => {}) });
+            const text = () => host.querySelector('[data-operation-elapsed]')?.textContent;
+            expect(text()).toBe('3s so far');
+            vi.advanceTimersByTime(5_000);
+            expect(text()).toBe('8s so far');
+            m.stop();
+            vi.advanceTimersByTime(5_000);
+            expect(text()).toBe('8s so far');
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
     it('shows a refusal through the error notice', () => {
