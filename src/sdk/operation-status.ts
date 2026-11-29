@@ -83,8 +83,28 @@ function stateLabel(t: Translator, op: Operation): string {
     return t.maybe(`cx.operation.state.${op.state}`) ?? op.state;
 }
 
-/** The operation's current state as an element (no following). */
-export function renderOperationStatus<R>(op: Operation<R>, opts: OperationStatusOptions<R> & { onCancel?: () => void; cancelling?: boolean } = {}): HTMLElement {
+/** A duration as 8s, 1m 05s or 1h 02m. */
+export function formatElapsed(ms: number): string {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    if (s < 60) return `${s}s`;
+    const m = Math.floor(s / 60);
+    if (m < 60) return `${m}m ${String(s % 60).padStart(2, '0')}s`;
+    return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`;
+}
+
+/** How long op has run by the server's clock: createdAt to its last change. */
+export function serverElapsedMs(op: Pick<Operation, 'createdAt' | 'updatedAt'>): number {
+    const d = Date.parse(op.updatedAt) - Date.parse(op.createdAt);
+    return Number.isFinite(d) ? Math.max(0, d) : 0;
+}
+
+function elapsedText(t: Translator, op: Operation, ms: number): string {
+    return t.t(isTerminal(op) ? 'cx.operation.took' : 'cx.operation.elapsed', { time: formatElapsed(ms) });
+}
+
+/** The operation's current state as an element (no following). elapsedMs
+ * is how long it has run (default: by the server's clock, to its last change). */
+export function renderOperationStatus<R>(op: Operation<R>, opts: OperationStatusOptions<R> & { onCancel?: () => void; cancelling?: boolean; elapsedMs?: number } = {}): HTMLElement {
     const t = getTranslator(opts.locale);
     const tone = TONE[toneOf(op.state)];
     const root = el('div', `rounded-2xl border p-4 text-sm text-slate-800 dark:text-slate-100 ${tone.box}`);
@@ -103,7 +123,12 @@ export function renderOperationStatus<R>(op: Operation<R>, opts: OperationStatus
     if (kind) sub.push(kind);
     if (op.steps > 1 && !isTerminal(op)) sub.push(t.t('cx.operation.step', { step: op.step || 1, steps: op.steps }));
     if (op.cancelRequested) sub.push(t.t('cx.operation.cancelRequested'));
-    if (sub.length) label.append(el('p', 'text-xs text-slate-600 dark:text-slate-300', sub.join(' · ')));
+    const line = el('p', 'text-xs text-slate-600 dark:text-slate-300', sub.join(' · '));
+    const elapsed = el('span', 'tabular-nums', elapsedText(t, op, opts.elapsedMs ?? serverElapsedMs(op)));
+    elapsed.dataset.operationElapsed = '';
+    if (sub.length) line.append(' · ');
+    line.append(elapsed);
+    label.append(line);
     left.append(label);
     head.append(left);
 
@@ -144,9 +169,18 @@ export function mountOperationStatus<R>(container: HTMLElement, op: Operation<R>
     let cancelError: HTMLElement | null = null; // a failed cancel request; cleared once the operation ends
     let cancelNote: HTMLElement | null = null; // "too late to cancel"; stays with the outcome it explains
     const t = getTranslator(opts.locale);
+    // Elapsed by the server's clock at the last change, plus the time since
+    // it arrived here: no skew between the browser's clock and the server's.
+    let seenAt = Date.now();
+    const elapsedMs = () => serverElapsedMs(current) + (isTerminal(current) ? 0 : Date.now() - seenAt);
+    let ticker: ReturnType<typeof setInterval> | undefined;
+    const stopTicking = () => {
+        if (ticker !== undefined) clearInterval(ticker);
+        ticker = undefined;
+    };
 
     const draw = () => {
-        const n = renderOperationStatus(current, { ...opts, cancelling, onCancel: opts.noCancel ? undefined : cancel });
+        const n = renderOperationStatus(current, { ...opts, cancelling, elapsedMs: elapsedMs(), onCancel: opts.noCancel ? undefined : cancel });
         if (cancelNote) n.append(cancelNote);
         if (cancelError) n.append(cancelError);
         container.replaceChildren(n);
@@ -154,7 +188,11 @@ export function mountOperationStatus<R>(container: HTMLElement, op: Operation<R>
     const update = (next: Operation<R>) => {
         if (next.operationId !== current.operationId || next.seq < current.seq) return;
         current = next;
-        if (isTerminal(next)) cancelError = null;
+        seenAt = Date.now();
+        if (isTerminal(next)) {
+            cancelError = null;
+            stopTicking();
+        }
         draw();
         opts.onUpdate?.(next);
     };
@@ -191,6 +229,13 @@ export function mountOperationStatus<R>(container: HTMLElement, op: Operation<R>
     }
 
     draw();
+    if (opts.follow !== false && !isTerminal(op)) {
+        // only the elapsed text changes each second (Cancel keeps its focus)
+        ticker = setInterval(() => {
+            const n = container.querySelector<HTMLElement>('[data-operation-elapsed]');
+            if (n) n.textContent = elapsedText(t, current, elapsedMs());
+        }, 1000);
+    }
     let done: Promise<Operation<R>>;
     if (opts.follow === false || isTerminal(op)) {
         done = Promise.resolve(op);
@@ -202,9 +247,10 @@ export function mountOperationStatus<R>(container: HTMLElement, op: Operation<R>
                 opts.onDone?.(final);
                 return final;
             })
-            .catch(() => current);
+            .catch(() => current)
+            .finally(stopTicking);
     }
-    return { done, stop: () => controller.abort() };
+    return { done, stop: () => { stopTicking(); controller.abort(); } };
 }
 
 /**
