@@ -41,8 +41,8 @@ This repository publishes `@vdatacloud/cx-commons` with modular export entry poi
 @vdatacloud/cx-commons
  ├── (default)                 --> exports index.ts (Astro integration plugin `cxCommons()`)
  ├── /styles/global.css        --> exports canonical LNF design system tokens & Tailwind rules
- ├── /components/*             --> exports shared Astro UI components (Nav, Footer, StatusBadge, EyebrowLabel, ApiErrorNotice, CantonId, LanguageSwitcher)
- ├── /sdk/*                    --> exports browser SDK helpers (i18n, cx-messages, dialogs, api-error, api-error-notice, canton-id, canton-id-view, agreement-sig, pending-approvals, status-colors, oidc-pkce, api-client, html)
+ ├── /components/*             --> exports shared Astro UI components (Nav, Footer, StatusBadge, EyebrowLabel, ApiErrorNotice, OperationStatus, CantonId, LanguageSwitcher)
+ ├── /sdk/*                    --> exports browser SDK helpers (i18n, cx-messages, dialogs, api-error, api-error-notice, canton-id, canton-id-view, agreement-sig, pending-approvals, push, operations, operation-status, status-colors, oidc-pkce, api-client, html)
  └── /schema/api-error.json    --> the canonical API error JSON Schema
 ```
 
@@ -97,6 +97,26 @@ How a party signs one version of an agreement, mirroring daml-escrow-commons `ag
 One worklist for acts waiting on several people's approval, whatever the act (daml-escrow PLAN.md Phase 91.4, the shared approval process). `mountPendingApprovals(host, items, { me, onDecide })` shows each request's description, proposer, progress (n of N, with a progress bar) and who approved, with the decisions the viewer may take: the proposer withdraws; someone who approved does nothing more; anyone else approves or rejects (`noApprove` hides approve, e.g. for a stale act or the viewer's own appointment). Each decision confirms and asks for a reason before `onDecide(item, decision, reason)`; the app sends it and reloads. Text is never parsed as markup; pass a `Node` for a rich description. Strings are `cx.approvals.*` (en, fr). `decisionsFor` is tested against daml-escrow-commons `approval/testdata/decisions.json`, the server's rule.
 
 An act that isn't a proposal (daml-escrow PLAN.md Phase 92.5: a staged release its approvers approve, a compliance review's outcome) leaves `proposedBy` out and passes its own `actions` (`{ id, label, tone?, reason?: 'required' | 'optional' | 'none', confirm?, approved? }`) in place of approve / reject / withdraw: each confirms, asks for a reason as it says, then calls `onAction(item, actionId, reason)`. Someone who has approved is offered only the actions marked `approved: true` (e.g. revoking their approval), which nobody else sees (`actionsFor`).
+
+---
+
+### Streaming and long-running writes (`sdk/push`, `sdk/operations`, `sdk/operation-status`, `components/OperationStatus`)
+
+The platform's one streaming standard (daml-escrow PLAN.md 112.0.8): server-sent events read with `fetch`, so the bearer
+token goes in the `Authorization` header (never `EventSource`, never a token in a URL). No websockets.
+
+- `sdk/push`: `SSEParser` (incremental, tested against daml-escrow-commons `push/testdata/events.json`, the Go encoder's
+  output); `subscribe(url, { token, onEvent, onEnd, onError, lastEventId })` follows a topic and reconnects after a drop
+  with `Last-Event-ID` and backoff (a 4xx refusal other than 408/429 stops it); `streamResponse(url, init, onEvent)` reads
+  one request's own streamed reply, e.g. a chat turn (abort its signal to stop).
+- `sdk/operations`: the `Operation` a 202 Accepted returns (mirrors daml-escrow-commons `operation`, example
+  `operation/testdata/operation.json`); `isTerminal`, `isCancellable`, `operationFromResponse`, `getOperation`,
+  `cancelOperation` (POST `links.cancel`), and `followOperation(op, { token, onUpdate })`, which follows the push channel
+  from `op.seq` and falls back to polling `links.self` if the stream is refused or drops twice.
+- `mountOperationStatus(host, op, { token, onDone })` shows the state, the step (n of N), Cancel while a cancel can still
+  stop it, and a refusal through the error notice; `<OperationStatus operation={op} />` renders it server-side and
+  hydrates (pages with a bearer token pass `autoHydrate={false}` and call `hydrateOperationStatuses(document, { token })`).
+  Strings are `cx.operation.*` (en, fr); an app may add `cx.operation.kind.<kind>` labels.
 
 ---
 

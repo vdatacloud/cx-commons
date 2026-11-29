@@ -1,0 +1,215 @@
+// One rendering of a long-running write's progress for every app
+// (daml-escrow PLAN.md 112.0.8). Framework-free DOM, like api-error-notice:
+// client code mounts it on the 202 it got back, and OperationStatus.astro
+// hydrates through it. Every value is set with textContent.
+//
+// It follows the operation itself (sdk/operations followOperation: push,
+// then polling), shows the state and step, offers Cancel only while a
+// cancel can still stop it, and shows a failure through the platform's
+// error notice.
+
+import { renderApiErrorNotice } from './api-error-notice';
+import { getTranslator, type Translator } from './i18n';
+import {
+    cancelOperation,
+    followOperation,
+    isCancellable,
+    isTerminal,
+    type Operation,
+    type OperationClientOptions,
+    type OperationState,
+} from './operations';
+import './cx-messages';
+
+export interface OperationStatusOptions<R = unknown> extends OperationClientOptions {
+    locale?: string;
+    /** Follow it to the end (default true); false renders this state only. */
+    follow?: boolean;
+    /** Every change, after it is shown. */
+    onUpdate?: (op: Operation<R>) => void;
+    /** The terminal state, once. */
+    onDone?: (op: Operation<R>) => void;
+    /** Hide the Cancel button even when cancellable. */
+    noCancel?: boolean;
+}
+
+// Class strings spelled out in full for Tailwind's scanner.
+const TONE: Record<'running' | 'waiting' | 'done' | 'failed' | 'cancelled', { box: string; dot: string }> = {
+    running: {
+        box: 'border-brand-200 bg-brand-50 dark:border-brand-800 dark:bg-brand-900/30',
+        dot: 'bg-brand-500 animate-pulse',
+    },
+    waiting: {
+        box: 'border-status-proposed/30 bg-status-proposed/5 dark:border-status-proposed/20 dark:bg-status-proposed/10',
+        dot: 'bg-status-proposed animate-pulse',
+    },
+    done: {
+        box: 'border-status-settled/30 bg-status-settled/5 dark:border-status-settled/20 dark:bg-status-settled/10',
+        dot: 'bg-status-settled',
+    },
+    failed: {
+        box: 'border-status-disputed/30 bg-status-disputed/5 dark:border-status-disputed/20 dark:bg-status-disputed/10',
+        dot: 'bg-status-disputed',
+    },
+    cancelled: {
+        box: 'border-status-lapsed/30 bg-status-lapsed/5 dark:border-status-lapsed/20 dark:bg-status-lapsed/10',
+        dot: 'bg-status-lapsed',
+    },
+};
+
+function toneOf(s: OperationState): keyof typeof TONE {
+    switch (s) {
+        case 'COMMITTED': return 'done';
+        case 'REJECTED':
+        case 'TIMED_OUT': return 'failed';
+        case 'CANCELLED': return 'cancelled';
+        case 'AWAITING_SIGNER': return 'waiting';
+        default: return 'running';
+    }
+}
+
+const BUTTON = 'cx-caps rounded-md border border-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-slate-600 hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800';
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string): HTMLElementTagNameMap[K] {
+    const n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined) n.textContent = text;
+    return n;
+}
+
+function stateLabel(t: Translator, op: Operation): string {
+    return t.maybe(`cx.operation.state.${op.state}`) ?? op.state;
+}
+
+/** The operation's current state as an element (no following). */
+export function renderOperationStatus<R>(op: Operation<R>, opts: OperationStatusOptions<R> & { onCancel?: () => void; cancelling?: boolean } = {}): HTMLElement {
+    const t = getTranslator(opts.locale);
+    const tone = TONE[toneOf(op.state)];
+    const root = el('div', `rounded-2xl border p-4 text-sm text-slate-800 dark:text-slate-100 ${tone.box}`);
+    root.setAttribute('role', 'status');
+    root.setAttribute('aria-live', 'polite');
+    root.dataset.operationId = op.operationId;
+    root.dataset.operationState = op.state;
+
+    const head = el('div', 'flex items-center justify-between gap-3');
+    const left = el('div', 'flex min-w-0 items-center gap-3');
+    left.append(el('span', `inline-flex h-2 w-2 shrink-0 rounded-full ${tone.dot}`));
+    const label = el('div', 'min-w-0');
+    label.append(el('p', 'font-semibold', stateLabel(t, op)));
+    const sub: string[] = [];
+    const kind = t.maybe(`cx.operation.kind.${op.kind}`);
+    if (kind) sub.push(kind);
+    if (op.steps > 1 && !isTerminal(op)) sub.push(t.t('cx.operation.step', { step: op.step || 1, steps: op.steps }));
+    if (op.cancelRequested) sub.push(t.t('cx.operation.cancelRequested'));
+    if (sub.length) label.append(el('p', 'text-xs text-slate-600 dark:text-slate-300', sub.join(' · ')));
+    left.append(label);
+    head.append(left);
+
+    if (opts.onCancel && !opts.noCancel && isCancellable(op) && !op.cancelRequested) {
+        const b = el('button', BUTTON, t.t(opts.cancelling ? 'cx.operation.cancelling' : 'cx.operation.cancel'));
+        b.type = 'button';
+        b.disabled = !!opts.cancelling;
+        b.dataset.operationCancel = '';
+        b.addEventListener('click', () => opts.onCancel?.());
+        head.append(b);
+    }
+    root.append(head);
+
+    if ((op.state === 'REJECTED' || op.state === 'TIMED_OUT') && op.error) {
+        const box = el('div', 'mt-3');
+        box.append(renderApiErrorNotice(op.error, { locale: opts.locale, level: 'summary' }));
+        root.append(box);
+    }
+    return root;
+}
+
+export interface MountedOperationStatus<R> {
+    /** Settles with the terminal operation (or the last one seen if following stopped). */
+    readonly done: Promise<Operation<R>>;
+    /** Stops following (the operation itself goes on). */
+    stop(): void;
+}
+
+/**
+ * Renders op into container and, unless follow is false, keeps it current
+ * until it is terminal. Cancel (when shown) posts to links.cancel; a refusal
+ * is shown in place.
+ */
+export function mountOperationStatus<R>(container: HTMLElement, op: Operation<R>, opts: OperationStatusOptions<R> = {}): MountedOperationStatus<R> {
+    const controller = new AbortController();
+    let current = op;
+    let cancelling = false;
+    let cancelError: HTMLElement | null = null;
+
+    const draw = () => {
+        const n = renderOperationStatus(current, { ...opts, cancelling, onCancel: opts.noCancel ? undefined : cancel });
+        if (cancelError) n.append(cancelError);
+        container.replaceChildren(n);
+    };
+    const update = (next: Operation<R>) => {
+        if (next.operationId !== current.operationId || next.seq < current.seq) return;
+        current = next;
+        if (isTerminal(next)) cancelError = null;
+        draw();
+        opts.onUpdate?.(next);
+    };
+    async function cancel() {
+        if (cancelling) return;
+        cancelling = true;
+        cancelError = null;
+        draw();
+        try {
+            update(await cancelOperation<R>(current, opts));
+        } catch (err) {
+            const apiError = (err as { apiError?: Parameters<typeof renderApiErrorNotice>[0] }).apiError;
+            if (apiError) {
+                cancelError = el('div', 'mt-3');
+                cancelError.append(renderApiErrorNotice(apiError, { locale: opts.locale, level: 'summary' }));
+            }
+        } finally {
+            cancelling = false;
+            draw();
+        }
+    }
+
+    draw();
+    let done: Promise<Operation<R>>;
+    if (opts.follow === false || isTerminal(op)) {
+        done = Promise.resolve(op);
+        if (isTerminal(op)) opts.onDone?.(op);
+    } else {
+        done = followOperation<R>(op, { ...opts, signal: controller.signal, onUpdate: update })
+            .then((final) => {
+                update(final);
+                opts.onDone?.(final);
+                return final;
+            })
+            .catch(() => current);
+    }
+    return { done, stop: () => controller.abort() };
+}
+
+/**
+ * Renders one [data-operation] host (OperationStatus.astro's server output):
+ * its attribute holds the operation's JSON. Returns null when it was already
+ * rendered or doesn't parse (the server fallback then stays).
+ */
+export function hydrateOperationStatus(host: HTMLElement, opts: OperationStatusOptions = {}): MountedOperationStatus<unknown> | null {
+    if (host.dataset.operationRendered !== undefined) return null;
+    try {
+        const op = JSON.parse(host.dataset.operation ?? '') as Operation;
+        if (!op || typeof op.operationId !== 'string' || !op.links) return null;
+        host.dataset.operationRendered = '';
+        return mountOperationStatus(host, op, { ...opts, locale: opts.locale ?? (host.dataset.operationLocale || undefined) });
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Renders every [data-operation] element under root not yet rendered. Pass
+ * the token getter so following can authenticate.
+ */
+export function hydrateOperationStatuses(root: ParentNode = document, opts: OperationStatusOptions = {}): void {
+    root.querySelectorAll<HTMLElement>('[data-operation]').forEach((host) => hydrateOperationStatus(host, opts));
+}

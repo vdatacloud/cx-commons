@@ -79,6 +79,21 @@ export const cxMessages = {
                 reasonPrompt: 'Why? This goes on the record.',
                 reason: 'Reason',
             },
+            operation: {
+                state: {
+                    QUEUED: 'Queued',
+                    AWAITING_SIGNER: 'Waiting for a signer',
+                    SUBMITTED: 'Recording on the ledger',
+                    COMMITTED: 'Done',
+                    REJECTED: 'Refused',
+                    TIMED_OUT: 'Timed out',
+                    CANCELLED: 'Cancelled',
+                },
+                step: 'Step {step} of {steps}',
+                cancel: 'Cancel',
+                cancelling: 'Cancelling…',
+                cancelRequested: 'Cancel requested',
+            },
             language: {
                 label: 'Language',
                 choose: 'Choose language',
@@ -158,6 +173,21 @@ export const cxMessages = {
                 confirm: '{decision} cette demande\u202f?',
                 reasonPrompt: 'Pourquoi\u202f? Cela figure au registre.',
                 reason: 'Motif',
+            },
+            operation: {
+                state: {
+                    QUEUED: 'En file d’attente',
+                    AWAITING_SIGNER: 'En attente d’un signataire',
+                    SUBMITTED: 'Inscription au registre',
+                    COMMITTED: 'Terminé',
+                    REJECTED: 'Refusé',
+                    TIMED_OUT: 'Délai dépassé',
+                    CANCELLED: 'Annulé',
+                },
+                step: 'Étape {step} sur {steps}',
+                cancel: 'Annuler',
+                cancelling: 'Annulation…',
+                cancelRequested: 'Annulation demandée',
             },
             language: {
                 label: 'Langue',
