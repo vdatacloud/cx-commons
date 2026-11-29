@@ -111,10 +111,11 @@ token goes in the `Authorization` header (never `EventSource`, never a token in 
   one request's own streamed reply, e.g. a chat turn (abort its signal to stop).
 - `sdk/operations`: the `Operation` a 202 Accepted returns (mirrors daml-escrow-commons `operation`, example
   `operation/testdata/operation.json`); `isTerminal`, `isCancellable`, `operationFromResponse`, `getOperation`,
-  `cancelOperation` (POST `links.cancel`), and `followOperation(op, { token, onUpdate })`, which follows the push channel
+  `cancelOperation` (POST `links.cancel`; a cancel that came too late is a 409 `OPERATION_NOT_CANCELLABLE`, and
+  `notCancellableState(err)` returns the state it is really in), and `followOperation(op, { token, onUpdate })`, which follows the push channel
   from `op.seq` and falls back to polling `links.self` if the stream is refused or drops twice.
 - `mountOperationStatus(host, op, { token, onDone })` shows the state, the step (n of N), Cancel while a cancel can still
-  stop it, and a refusal through the error notice; `<OperationStatus operation={op} />` renders it server-side and
+  stop it (a too-late cancel says why, per state, and refreshes the status), and a refusal through the error notice; `<OperationStatus operation={op} />` renders it server-side and
   hydrates (pages with a bearer token pass `autoHydrate={false}` and call `hydrateOperationStatuses(document, { token })`).
   Strings are `cx.operation.*` (en, fr); an app may add `cx.operation.kind.<kind>` labels.
 

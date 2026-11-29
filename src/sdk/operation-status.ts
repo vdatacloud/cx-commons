@@ -13,6 +13,8 @@ import { getTranslator, type Translator } from './i18n';
 import {
     cancelOperation,
     followOperation,
+    getOperation,
+    notCancellableState,
     isCancellable,
     isTerminal,
     type Operation,
@@ -139,10 +141,13 @@ export function mountOperationStatus<R>(container: HTMLElement, op: Operation<R>
     const controller = new AbortController();
     let current = op;
     let cancelling = false;
-    let cancelError: HTMLElement | null = null;
+    let cancelError: HTMLElement | null = null; // a failed cancel request; cleared once the operation ends
+    let cancelNote: HTMLElement | null = null; // "too late to cancel"; stays with the outcome it explains
+    const t = getTranslator(opts.locale);
 
     const draw = () => {
         const n = renderOperationStatus(current, { ...opts, cancelling, onCancel: opts.noCancel ? undefined : cancel });
+        if (cancelNote) n.append(cancelNote);
         if (cancelError) n.append(cancelError);
         container.replaceChildren(n);
     };
@@ -157,14 +162,27 @@ export function mountOperationStatus<R>(container: HTMLElement, op: Operation<R>
         if (cancelling) return;
         cancelling = true;
         cancelError = null;
+        cancelNote = null;
         draw();
         try {
             update(await cancelOperation<R>(current, opts));
         } catch (err) {
-            const apiError = (err as { apiError?: Parameters<typeof renderApiErrorNotice>[0] }).apiError;
-            if (apiError) {
-                cancelError = el('div', 'mt-3');
-                cancelError.append(renderApiErrorNotice(apiError, { locale: opts.locale, level: 'summary' }));
+            const late = notCancellableState(err);
+            if (late) {
+                // The server says it is past cancelling: say why, then show where it really is.
+                cancelNote = el('p', 'mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200', t.t('cx.operation.notCancellable', { state: late }));
+                cancelNote.dataset.operationNotCancellable = late;
+                try {
+                    update(await getOperation<R>(current, opts));
+                } catch {
+                    // following continues; the note stands
+                }
+            } else {
+                const apiError = (err as { apiError?: Parameters<typeof renderApiErrorNotice>[0] }).apiError;
+                if (apiError) {
+                    cancelError = el('div', 'mt-3');
+                    cancelError.append(renderApiErrorNotice(apiError, { locale: opts.locale, level: 'summary' }));
+                }
             }
         } finally {
             cancelling = false;

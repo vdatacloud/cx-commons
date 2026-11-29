@@ -93,6 +93,7 @@ export const cxMessages = {
                 cancel: 'Cancel',
                 cancelling: 'Cancelling…',
                 cancelRequested: 'Cancel requested',
+                notCancellable: '{state, select, SUBMITTED {Too late to cancel: it is already with the ledger and will finish on its own.} COMMITTED {Too late to cancel: it has already been recorded. Undo it through the matching action instead.} CANCELLED {It was already cancelled.} other {Too late to cancel: it has already finished.}}',
             },
             language: {
                 label: 'Language',
@@ -188,6 +189,7 @@ export const cxMessages = {
                 cancel: 'Annuler',
                 cancelling: 'Annulation…',
                 cancelRequested: 'Annulation demandée',
+                notCancellable: '{state, select, SUBMITTED {Trop tard pour annuler : l’opération est déjà au registre et se terminera d’elle-même.} COMMITTED {Trop tard pour annuler : l’opération est déjà enregistrée. Annulez-la plutôt par l’action correspondante.} CANCELLED {L’opération était déjà annulée.} other {Trop tard pour annuler : l’opération est déjà terminée.}}',
             },
             language: {
                 label: 'Langue',

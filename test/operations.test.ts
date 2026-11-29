@@ -7,6 +7,7 @@ import {
     followOperation,
     isCancellable,
     isTerminal,
+    notCancellableState,
     operationFromEvent,
     operationFromResponse,
     type Operation,
@@ -14,7 +15,9 @@ import {
 import { mountOperationStatus, renderOperationStatus, hydrateOperationStatuses } from '../src/sdk/operation-status';
 import { ApiRequestError } from '../src/sdk/api-client';
 
-const wire = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'operation', 'operation.json'), 'utf8')) as Record<string, Operation>;
+const raw = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'operation', 'operation.json'), 'utf8'));
+const wire = raw as Record<string, Operation>;
+const notCancellable = raw.notCancellable as { code: string; status: number; details: { state: string } };
 const accepted = wire.accepted;
 
 const at = (state: Operation['state'], seq: number, extra: Partial<Operation> = {}): Operation => ({ ...accepted, state, seq, ...extra });
@@ -81,6 +84,15 @@ describe('followOperation', () => {
         await expect(followOperation(accepted, { fetchImpl, sleep: noSleep })).rejects.toBeInstanceOf(ApiRequestError);
     });
 
+    it('recognises the shared too-late refusal', async () => {
+        expect(notCancellable.status).toBe(409);
+        const err = await cancelOperation(accepted, { fetchImpl: (async () => json(notCancellable, 409)) as typeof fetch }).catch((e) => e);
+        expect(err).toBeInstanceOf(ApiRequestError);
+        expect(notCancellableState(err)).toBe('SUBMITTED');
+        expect(notCancellableState(new Error('x'))).toBeNull();
+        expect(notCancellableState(new ApiRequestError({ code: 'FORBIDDEN', error: 'no', status: 403 }))).toBeNull();
+    });
+
     it('cancels through the cancel link', async () => {
         let method = '';
         const fetchImpl = (async (u: RequestInfo | URL, init?: RequestInit) => {
@@ -134,6 +146,30 @@ describe('operation status', () => {
         await new Promise((r) => setTimeout(r, 0));
         expect(cancelled).toBe(true);
         expect(host.textContent).toContain('Cancelled');
+        expect(host.querySelector('[data-operation-cancel]')).toBeNull();
+        m.stop();
+        await m.done;
+    });
+
+    it('explains a refused cancel and shows where it really is', async () => {
+        const host = document.createElement('div');
+        document.body.append(host);
+        const fetchImpl = (async (u: RequestInfo | URL, init?: RequestInit) => {
+            // the worker submitted between render and click
+            if (init?.method === 'POST') return json(notCancellable, 409);
+            if (String(u).includes('/events')) {
+                return new Promise<Response>((_r, reject) => init?.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError'))));
+            }
+            return json(at('SUBMITTED', 2, { step: 1 }));
+        }) as typeof fetch;
+        const m = mountOperationStatus(host, accepted, { fetchImpl, sleep: noSleep });
+        host.querySelector<HTMLButtonElement>('[data-operation-cancel]')!.click();
+        await new Promise((r) => setTimeout(r, 0));
+        await new Promise((r) => setTimeout(r, 0));
+        const note = host.querySelector<HTMLElement>('[data-operation-not-cancellable]');
+        expect(note?.dataset.operationNotCancellable).toBe('SUBMITTED');
+        expect(note?.textContent).toContain('Too late to cancel');
+        expect(host.querySelector('[data-operation-state]')?.getAttribute('data-operation-state')).toBe('SUBMITTED');
         expect(host.querySelector('[data-operation-cancel]')).toBeNull();
         m.stop();
         await m.done;

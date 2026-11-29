@@ -94,6 +94,22 @@ export function cancelOperation<R = unknown>(op: Pick<Operation, 'links' | 'oper
     return call<R>(join(opts.baseUrl, op.links.cancel), 'POST', opts);
 }
 
+/** The apierror code of a cancel that came too late (409; details.state says where it is). */
+export const NOT_CANCELLABLE = 'OPERATION_NOT_CANCELLABLE';
+
+/**
+ * The operation's state when err is a cancel refused as too late
+ * (OPERATION_NOT_CANCELLABLE), else null: SUBMITTED (with the ledger, it
+ * will finish on its own), COMMITTED (undo is a business action), or another
+ * terminal state.
+ */
+export function notCancellableState(err: unknown): OperationState | null {
+    const e = (err as { apiError?: ApiError } | null)?.apiError;
+    if (!e || e.code !== NOT_CANCELLABLE) return null;
+    const state = (e.details as { state?: unknown } | undefined)?.state;
+    return typeof state === 'string' ? (state as OperationState) : 'SUBMITTED';
+}
+
 export interface FollowOptions<R> extends OperationClientOptions {
     /** Every change, in order (duplicates and stale versions are dropped). */
     onUpdate?: (op: Operation<R>) => void;
