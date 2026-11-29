@@ -1,0 +1,52 @@
+{
+  "comment": "The wire form of an operation (operation.Operation); @vdatacloud/cx-commons sdk/operations.ts reads these; notCancellable is the 409 body of a cancel that came too late. Keep both in step with this file.",
+  "accepted": {
+    "operationId": "op_abcdefghijklmnopqrstuvwxyz",
+    "kind": "agreement.introduce",
+    "state": "QUEUED",
+    "seq": 1,
+    "step": 0,
+    "steps": 2,
+    "createdAt": "2026-11-29T10:00:00Z",
+    "updatedAt": "2026-11-29T10:00:00Z",
+    "links": {
+      "self": "/api/v1/operations/op_abcdefghijklmnopqrstuvwxyz",
+      "events": "/api/v1/events?topic=operation:op_abcdefghijklmnopqrstuvwxyz",
+      "cancel": "/api/v1/operations/op_abcdefghijklmnopqrstuvwxyz/cancel"
+    }
+  },
+  "committed": {
+    "operationId": "op_abcdefghijklmnopqrstuvwxyz",
+    "kind": "agreement.introduce",
+    "state": "COMMITTED",
+    "seq": 5,
+    "step": 2,
+    "steps": 2,
+    "subject": "agr-123",
+    "result": {"agreementId": "agr-123", "existing": false},
+    "createdAt": "2026-11-29T10:00:00Z",
+    "updatedAt": "2026-11-29T10:00:04Z",
+    "links": {
+      "self": "/api/v1/operations/op_abcdefghijklmnopqrstuvwxyz",
+      "events": "/api/v1/events?topic=operation:op_abcdefghijklmnopqrstuvwxyz",
+      "cancel": "/api/v1/operations/op_abcdefghijklmnopqrstuvwxyz/cancel"
+    }
+  },
+  "rejected": {
+    "operationId": "op_abcdefghijklmnopqrstuvwxyz",
+    "kind": "agreement.introduce",
+    "state": "REJECTED",
+    "seq": 3,
+    "step": 1,
+    "steps": 2,
+    "error": {"error": "the agreement names a different escrow agent than this platform's", "code": "AGREEMENT_WRONG_ESCROW_AGENT", "status": 422, "stage": "introduce-agreement"},
+    "createdAt": "2026-11-29T10:00:00Z",
+    "updatedAt": "2026-11-29T10:00:02Z",
+    "links": {
+      "self": "/api/v1/operations/op_abcdefghijklmnopqrstuvwxyz",
+      "events": "/api/v1/events?topic=operation:op_abcdefghijklmnopqrstuvwxyz",
+      "cancel": "/api/v1/operations/op_abcdefghijklmnopqrstuvwxyz/cancel"
+    }
+  },
+  "notCancellable": {"error": "the operation is already with the ledger and can't be pulled back", "code": "OPERATION_NOT_CANCELLABLE", "status": 409, "hint": "It will commit or be refused on its own; follow the operation for the outcome.", "details": {"operationId": "op_abcdefghijklmnopqrstuvwxyz", "state": "SUBMITTED"}}
+}

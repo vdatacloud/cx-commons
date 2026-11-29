@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the canonical API error, Canton id, agreement-signing and approval-rule fixtures from daml-escrow-commons (the Go
+# Copies the canonical API error, Canton id, agreement-signing, approval-rule, operation and push fixtures from daml-escrow-commons (the Go
 # source of truth) into test/fixtures/api-error, and records the commit
 # they came from in SOURCE -- CI checks the copies still match that commit.
 #
@@ -28,5 +28,12 @@ cp "$src"/agreementsig/testdata/*.json "$sigs/"
 rule="$dst/../approval"
 rm -rf "$rule" && mkdir -p "$rule"
 cp "$src"/approval/testdata/decisions.json "$rule/decisions.json"
+# Long-running writes (operation) and the push channel (push) -- same source commit.
+ops="$dst/../operation"
+rm -rf "$ops" && mkdir -p "$ops"
+cp "$src"/operation/testdata/operation.json "$ops/operation.json"
+pushd_="$dst/../push"
+rm -rf "$pushd_" && mkdir -p "$pushd_"
+cp "$src"/push/testdata/events.json "$pushd_/events.json"
 git -C "$src" rev-parse HEAD > "$dst/SOURCE"
 echo "synced api-error fixtures from $(cat "$dst/SOURCE")"

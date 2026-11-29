@@ -1,0 +1,15 @@
+{
+  "comment": "The SSE wire format of push.Encode; @vdatacloud/cx-commons sdk/push.ts parses each wire back to its event. Keep both in step with this file.",
+  "cases": [
+    {"name": "operation event", "event": {"seq": 7, "type": "operation", "data": "{\"operationId\":\"op_1\",\"state\":\"SUBMITTED\"}"},
+     "wire": "id: 7\nevent: operation\ndata: {\"operationId\":\"op_1\",\"state\":\"SUBMITTED\"}\n\n"},
+    {"name": "no id, default type", "event": {"seq": 0, "type": "", "data": "hello"},
+     "wire": "data: hello\n\n"},
+    {"name": "multi-line data", "event": {"seq": 2, "type": "delta", "data": "line one\nline two"},
+     "wire": "id: 2\nevent: delta\ndata: line one\ndata: line two\n\n"},
+    {"name": "CRLF in data becomes lines", "event": {"seq": 3, "type": "delta", "data": "a\r\nb\rc"},
+     "wire": "id: 3\nevent: delta\ndata: a\ndata: b\ndata: c\n\n"},
+    {"name": "empty data", "event": {"seq": 4, "type": "done", "data": ""},
+     "wire": "id: 4\nevent: done\ndata: \n\n"}
+  ]
+}

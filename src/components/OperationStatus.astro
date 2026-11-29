@@ -1,0 +1,33 @@
+---
+// The platform-wide progress display for a long-running write
+// (daml-escrow-commons operation / sdk/operations). Server-renders the
+// operation's state, then hydrates through sdk/operation-status, which
+// follows it over the push channel (polling if the stream isn't available)
+// and offers Cancel while a cancel can still stop it.
+//
+// Following needs the caller's token: pages that authenticate with a bearer
+// token call hydrateOperationStatuses(document, { token }) themselves and set
+// autoHydrate={false}; cookie-session pages can leave the default.
+import type { Operation } from '../sdk/operations';
+
+export interface Props {
+  operation: Operation;
+  class?: string;
+  locale?: string;
+  autoHydrate?: boolean;
+}
+
+const { operation, class: className = '', autoHydrate = true } = Astro.props;
+const locale = Astro.props.locale ?? (Astro.locals as { locale?: string }).locale ?? Astro.currentLocale ?? 'en';
+---
+
+<div data-operation={JSON.stringify(operation)} data-operation-locale={locale} data-operation-auto={autoHydrate ? '' : undefined} class={className}>
+  <p role="status" class="rounded-2xl border border-brand-200 bg-brand-50 p-4 text-sm font-semibold text-slate-800 dark:border-brand-800 dark:bg-brand-900/30 dark:text-slate-100">
+    {operation.state}
+  </p>
+</div>
+
+<script>
+  import { hydrateOperationStatus } from '../sdk/operation-status';
+  document.querySelectorAll<HTMLElement>('[data-operation-auto]').forEach((host) => hydrateOperationStatus(host));
+</script>
