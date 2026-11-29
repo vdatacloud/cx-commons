@@ -1,5 +1,5 @@
 {
-  "comment": "The wire form of an operation (operation.Operation); @vdatacloud/cx-commons sdk/operations.ts reads these. Keep both in step with this file.",
+  "comment": "The wire form of an operation (operation.Operation); @vdatacloud/cx-commons sdk/operations.ts reads these; notCancellable is the 409 body of a cancel that came too late. Keep both in step with this file.",
   "accepted": {
     "operationId": "op_abcdefghijklmnopqrstuvwxyz",
     "kind": "agreement.introduce",
@@ -47,5 +47,6 @@
       "events": "/api/v1/events?topic=operation:op_abcdefghijklmnopqrstuvwxyz",
       "cancel": "/api/v1/operations/op_abcdefghijklmnopqrstuvwxyz/cancel"
     }
-  }
+  },
+  "notCancellable": {"error": "the operation is already with the ledger and can't be pulled back", "code": "OPERATION_NOT_CANCELLABLE", "status": 409, "hint": "It will commit or be refused on its own; follow the operation for the outcome.", "details": {"operationId": "op_abcdefghijklmnopqrstuvwxyz", "state": "SUBMITTED"}}
 }
