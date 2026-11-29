@@ -14,6 +14,7 @@ import {
 } from '../src/sdk/operations';
 import { mountOperationStatus, renderOperationStatus, hydrateOperationStatuses, formatElapsed } from '../src/sdk/operation-status';
 import { ApiRequestError } from '../src/sdk/api-client';
+import { registerMessages } from '../src/sdk/i18n';
 
 const raw = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'operation', 'operation.json'), 'utf8'));
 const wire = raw as Record<string, Operation>;
@@ -122,6 +123,12 @@ describe('operation status', () => {
 
         const fr = renderOperationStatus(at('AWAITING_SIGNER', 2), { locale: 'fr' });
         expect(fr.textContent).toContain('En attente d’un signataire');
+    });
+
+    it("shows an app's label for the kind, with its subject", () => {
+        registerMessages({ en: { cx: { operation: { kind: { 'agreement.ratify': 'Ratifying {subject}' } } } } });
+        const n = renderOperationStatus(at('SUBMITTED', 2, { kind: 'agreement.ratify', subject: 'agr-7' }));
+        expect(n.textContent).toContain('Ratifying agr-7');
     });
 
     it('shows how long it has run, and ticks while it runs', () => {

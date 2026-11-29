@@ -119,7 +119,8 @@ export function renderOperationStatus<R>(op: Operation<R>, opts: OperationStatus
     const label = el('div', 'min-w-0');
     label.append(el('p', 'font-semibold', stateLabel(t, op)));
     const sub: string[] = [];
-    const kind = t.maybe(`cx.operation.kind.${op.kind}`);
+    // an app's label for the kind, e.g. 'Ratifying {subject}'
+    const kind = t.maybe(`cx.operation.kind.${op.kind}`, { subject: op.subject ?? '' });
     if (kind) sub.push(kind);
     if (op.steps > 1 && !isTerminal(op)) sub.push(t.t('cx.operation.step', { step: op.step || 1, steps: op.steps }));
     if (op.cancelRequested) sub.push(t.t('cx.operation.cancelRequested'));
