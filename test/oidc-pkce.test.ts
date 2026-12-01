@@ -5,6 +5,7 @@ import {
     PKCE_KEYS,
     base64UrlEncode,
     codeChallenge,
+    discoverPaths,
     exchangeCode,
     startAuthorization,
     tokenClaims,
@@ -18,6 +19,55 @@ const jwt = (claims: unknown) => `${b64url({ alg: 'RS256' })}.${b64url(claims)}.
 
 beforeEach(() => sessionStorage.clear());
 
+const noDiscovery = vi.fn(async () => new Response('', { status: 404 })) as unknown as typeof fetch;
+const KC = 'https://id.test/realms/tripart';
+const keycloakDoc = vi.fn(async () => new Response(JSON.stringify({
+    authorization_endpoint: `${KC}/protocol/openid-connect/auth`,
+    token_endpoint: `${KC}/protocol/openid-connect/token`,
+}))) as unknown as typeof fetch;
+
+describe('discovery', () => {
+    it("uses the endpoints the issuer's document lists", async () => {
+        expect(await discoverPaths(KC, keycloakDoc)).toEqual({
+            authorizePath: '/protocol/openid-connect/auth', tokenPath: '/protocol/openid-connect/token',
+        });
+        expect((keycloakDoc as unknown as { mock: { calls: unknown[][] } }).mock.calls[0][0])
+            .toBe(`${KC}/.well-known/openid-configuration`);
+    });
+
+    it("falls back to Okta's paths when the document is unreadable or names another host", async () => {
+        const okta = { authorizePath: '/v1/authorize', tokenPath: '/v1/token' };
+        expect(await discoverPaths(KC, noDiscovery)).toEqual(okta);
+        expect(await discoverPaths(KC, (async () => { throw new Error('offline'); }) as unknown as typeof fetch)).toEqual(okta);
+        const foreign = (async () => new Response(JSON.stringify({
+            authorization_endpoint: 'https://evil.test/auth', token_endpoint: `${KC}/protocol/openid-connect/token`,
+        }))) as unknown as typeof fetch;
+        expect(await discoverPaths(KC, foreign)).toEqual(okta);
+        const prefix = (async () => new Response(JSON.stringify({
+            authorization_endpoint: `${KC}-other/auth`, token_endpoint: `${KC}-other/token`,
+        }))) as unknown as typeof fetch;
+        expect(await discoverPaths(KC, prefix)).toEqual(okta);
+    });
+
+    it('startAuthorization sends Keycloak sign-ins to its authorize endpoint and keeps the token path', async () => {
+        const url = new URL(await startAuthorization({
+            issuer: KC, clientId: 'escrow-portal', scope: 'openid', redirectUri: 'https://app.test/callback', fetchImpl: keycloakDoc,
+        }));
+        expect(url.origin + url.pathname).toBe(`${KC}/protocol/openid-connect/auth`);
+        expect(sessionStorage.getItem(PKCE_KEYS.tokenPath)).toBe('/protocol/openid-connect/token');
+    });
+
+    it('a path the caller passes skips discovery', async () => {
+        const fetchImpl = vi.fn() as unknown as typeof fetch;
+        const url = new URL(await startAuthorization({
+            issuer: KC, clientId: 'c', scope: 'openid', redirectUri: 'r:/', authorizePath: '/a', tokenPath: '/t', fetchImpl,
+        }));
+        expect(url.pathname).toBe('/realms/tripart/a');
+        expect(sessionStorage.getItem(PKCE_KEYS.tokenPath)).toBe('/t');
+        expect(fetchImpl).not.toHaveBeenCalled();
+    });
+});
+
 describe('PKCE', () => {
     it('S256 is base64url(SHA-256(verifier)), as the issuer computes it', async () => {
         for (const v of ['dBjftJeZ4CVP-mJ92K9xmW8nQVWRXdG6Sx0QQ1A6bOU', 'verifier-1', 'x'.repeat(128)]) {
@@ -29,6 +79,7 @@ describe('PKCE', () => {
         const url = new URL(await startAuthorization({
             issuer: 'http://localhost:8095', clientId: 'operator-console-dev', scope: 'openid platform:admin',
             redirectUri: 'http://localhost:4323/callback', extra: { login_hint: 'op@platform.devlocal' },
+            fetchImpl: noDiscovery,
         }));
         expect(url.origin + url.pathname).toBe('http://localhost:8095/v1/authorize');
         const p = url.searchParams;
@@ -73,6 +124,15 @@ describe('exchangeCode', () => {
             grant_type: 'authorization_code', code: 'code1', redirect_uri: 'http://app.test/callback', client_id: 'c1', code_verifier: 'v1',
         });
         expect(sessionStorage.getItem(PKCE_KEYS.verifier)).toBeNull();
+    });
+
+    it('exchanges at the token path stored at sign-in, once', async () => {
+        stash();
+        sessionStorage.setItem(PKCE_KEYS.tokenPath, '/protocol/openid-connect/token');
+        const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ access_token: 'tok' })));
+        await exchangeCode('c', { redirectUri: 'r', fetchImpl });
+        expect((fetchImpl.mock.calls[0] as unknown as [string])[0]).toBe('http://issuer.test/protocol/openid-connect/token');
+        expect(sessionStorage.getItem(PKCE_KEYS.tokenPath)).toBeNull();
     });
 
     it('defaults the lifetime and is tried once', async () => {
