@@ -1,12 +1,12 @@
 {
   "0": "api-error.ts",
   "1": "i18n.ts",
-  "2": "4. Architecture & Package Exports",
+  "2": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
   "3": "package.json",
   "4": "agreement-sig.ts",
   "5": "canton-id-view.ts",
   "6": "Parser",
-  "7": "dialogs.ts",
+  "7": "pending-approvals.ts",
   "8": "compilerOptions",
   "10": "cx-commons color list",
   "11": "test-next-version.sh",
@@ -18,5 +18,5 @@
   "17": "operation-status.ts",
   "18": "push.test.ts",
   "19": "oidc-pkce.ts",
-  "20": "ApiClient"
+  "20": "api-client.ts"
 }

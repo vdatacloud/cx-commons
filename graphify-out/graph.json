@@ -98,6 +98,19 @@
       "source_location": "L54"
     },
     {
+      "id": "src_sdk_i18n_translator",
+      "label": "Translator",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "api-error.ts",
+      "file_type": "code",
+      "norm_label": "translator",
+      "source_file": "src/sdk/i18n.ts",
+      "source_location": "L231"
+    },
+    {
       "id": "src_components_footer_props",
       "label": "Props",
       "_callable": true,
@@ -161,6 +174,32 @@
       "norm_label": "props",
       "source_file": "src/components/StatusBadge.astro",
       "source_location": "L5"
+    },
+    {
+      "id": "src_sdk_dialogs_dialogspec",
+      "label": "DialogSpec",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "dialogspec",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L41"
+    },
+    {
+      "id": "src_sdk_dialogs_field",
+      "label": "Field",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "field",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L32"
     },
     {
       "id": "src_sdk_i18n_catalogs",
@@ -238,32 +277,6 @@
       "file_type": "code",
       "norm_label": "props",
       "source_file": "src/components/OperationStatus.astro",
-      "source_location": "L13"
-    },
-    {
-      "id": "src_sdk_api_client_apiclientoptions",
-      "label": "ApiClientOptions",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "apiclientoptions",
-      "source_file": "src/sdk/api-client.ts",
-      "source_location": "L33"
-    },
-    {
-      "id": "src_sdk_api_client_apirequesterror",
-      "label": "ApiRequestError",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "apirequesterror",
-      "source_file": "src/sdk/api-client.ts",
       "source_location": "L13"
     },
     {
@@ -449,19 +462,6 @@
       "source_location": "L6"
     },
     {
-      "id": "src_components_appshell_props",
-      "label": "Props",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "oidc-pkce.ts",
-      "file_type": "code",
-      "norm_label": "props",
-      "source_file": "src/components/AppShell.astro",
-      "source_location": "L17"
-    },
-    {
       "id": "src_sdk_oidc_pkce_authorizationrequest",
       "label": "AuthorizationRequest",
       "_callable": true,
@@ -472,7 +472,20 @@
       "file_type": "code",
       "norm_label": "authorizationrequest",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L28"
+      "source_location": "L65"
+    },
+    {
+      "id": "src_sdk_oidc_pkce_endpointpaths",
+      "label": "EndpointPaths",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "oidc-pkce.ts",
+      "file_type": "code",
+      "norm_label": "endpointpaths",
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L39"
     },
     {
       "id": "src_sdk_oidc_pkce_exchangeoptions",
@@ -485,7 +498,7 @@
       "file_type": "code",
       "norm_label": "exchangeoptions",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L107"
+      "source_location": "L151"
     },
     {
       "id": "src_sdk_oidc_pkce_tokenresponse",
@@ -498,7 +511,7 @@
       "file_type": "code",
       "norm_label": "tokenresponse",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L99"
+      "source_location": "L143"
     },
     {
       "id": "index_cxcommonsoptions",
@@ -507,7 +520,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "code",
       "norm_label": "cxcommonsoptions",
       "source_file": "index.ts",
@@ -520,11 +533,50 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "ApiClient",
+      "community_name": "api-client.ts",
       "file_type": "code",
       "norm_label": "apiclient",
       "source_file": "src/sdk/api-client.ts",
       "source_location": "L43"
+    },
+    {
+      "id": "src_sdk_api_client_apiclientoptions",
+      "label": "ApiClientOptions",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "apiclientoptions",
+      "source_file": "src/sdk/api-client.ts",
+      "source_location": "L33"
+    },
+    {
+      "id": "src_sdk_api_client_apirequesterror",
+      "label": "ApiRequestError",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "apirequesterror",
+      "source_file": "src/sdk/api-client.ts",
+      "source_location": "L13"
+    },
+    {
+      "id": "src_components_appshell_props",
+      "label": "Props",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "package.json",
+      "file_type": "code",
+      "norm_label": "props",
+      "source_file": "src/components/AppShell.astro",
+      "source_location": "L17"
     },
     {
       "id": "src_sdk_agreement_sig_agreementkind",
@@ -735,52 +787,13 @@
       "source_location": "L43"
     },
     {
-      "id": "src_sdk_dialogs_dialogspec",
-      "label": "DialogSpec",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "dialogspec",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L41"
-    },
-    {
-      "id": "src_sdk_dialogs_field",
-      "label": "Field",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "field",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L32"
-    },
-    {
-      "id": "src_sdk_i18n_translator",
-      "label": "Translator",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "translator",
-      "source_file": "src/sdk/i18n.ts",
-      "source_location": "L231"
-    },
-    {
       "id": "src_sdk_pending_approvals_approvalaction",
       "label": "ApprovalAction",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "approvalaction",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -793,7 +806,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "approvaldecision",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -806,7 +819,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "pendingapproval",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -819,7 +832,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "pendingapprovalsoptions",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -832,23 +845,11 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "rulecase",
       "source_file": "test/pending-approvals.test.ts",
       "source_location": "L10"
-    },
-    {
-      "id": "src_sdk_api_client_apirequesterror_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "api-error.ts",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "src/sdk/api-client.ts",
-      "source_location": "L14"
     },
     {
       "id": "src_sdk_api_error_apierrorfromresponse",
@@ -945,18 +946,6 @@
       "norm_label": "expectedhash()",
       "source_file": "src/sdk/api-error.ts",
       "source_location": "L345"
-    },
-    {
-      "id": "src_sdk_api_error_formatapierror",
-      "label": "formatApiError()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "api-error.ts",
-      "file_type": "code",
-      "norm_label": "formatapierror()",
-      "source_file": "src/sdk/api-error.ts",
-      "source_location": "L291"
     },
     {
       "id": "src_sdk_api_error_fromcantonerror",
@@ -1151,18 +1140,6 @@
       "source_location": "L162"
     },
     {
-      "id": "src_sdk_api_error_shortid",
-      "label": "shortId()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "api-error.ts",
-      "file_type": "code",
-      "norm_label": "shortid()",
-      "source_file": "src/sdk/api-error.ts",
-      "source_location": "L126"
-    },
-    {
       "id": "src_sdk_api_error_shortids",
       "label": "shortIds()",
       "_callable": true,
@@ -1223,6 +1200,18 @@
       "source_location": "L230"
     },
     {
+      "id": "src_sdk_i18n_translator_has",
+      "label": ".has()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "api-error.ts",
+      "file_type": "code",
+      "norm_label": ".has()",
+      "source_file": "src/sdk/i18n.ts",
+      "source_location": "L237"
+    },
+    {
       "id": "src_sdk_i18n_translator_maybe",
       "label": ".maybe()",
       "_callable": true,
@@ -1233,6 +1222,18 @@
       "norm_label": ".maybe()",
       "source_file": "src/sdk/i18n.ts",
       "source_location": "L236"
+    },
+    {
+      "id": "src_sdk_i18n_translator_t",
+      "label": ".t()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "api-error.ts",
+      "file_type": "code",
+      "norm_label": ".t()",
+      "source_file": "src/sdk/i18n.ts",
+      "source_location": "L234"
     },
     {
       "id": "test_api_error_test_names",
@@ -1259,6 +1260,54 @@
       "source_location": "L14"
     },
     {
+      "id": "src_sdk_api_error_apierrorfromunknown",
+      "label": "apiErrorFromUnknown()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "apierrorfromunknown()",
+      "source_file": "src/sdk/api-error.ts",
+      "source_location": "L438"
+    },
+    {
+      "id": "src_sdk_api_error_isapierror",
+      "label": "isApiError()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "isapierror()",
+      "source_file": "src/sdk/api-error.ts",
+      "source_location": "L284"
+    },
+    {
+      "id": "src_sdk_dialogs_acknowledge",
+      "label": "acknowledge()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "acknowledge()",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L115"
+    },
+    {
+      "id": "src_sdk_dialogs_el",
+      "label": "el()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "el()",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L25"
+    },
+    {
       "id": "src_sdk_dialogs_formdialog",
       "label": "formDialog()",
       "_callable": true,
@@ -1269,6 +1318,66 @@
       "norm_label": "formdialog()",
       "source_file": "src/sdk/dialogs.ts",
       "source_location": "L128"
+    },
+    {
+      "id": "src_sdk_dialogs_notifyerror",
+      "label": "notifyError()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "notifyerror()",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L149"
+    },
+    {
+      "id": "src_sdk_dialogs_notifyinfo",
+      "label": "notifyInfo()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "notifyinfo()",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L166"
+    },
+    {
+      "id": "src_sdk_dialogs_open",
+      "label": "open()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "open()",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L53"
+    },
+    {
+      "id": "src_sdk_dialogs_region",
+      "label": "region()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "region()",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L133"
+    },
+    {
+      "id": "src_sdk_dialogs_showerrorin",
+      "label": "showErrorIn()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "showerrorin()",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L159"
     },
     {
       "id": "src_sdk_i18n_canonicallocale",
@@ -1353,18 +1462,6 @@
       "norm_label": "formatdatetime()",
       "source_file": "src/sdk/i18n.ts",
       "source_location": "L403"
-    },
-    {
-      "id": "src_sdk_i18n_formatmessage",
-      "label": "formatMessage()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "i18n.ts",
-      "file_type": "code",
-      "norm_label": "formatmessage()",
-      "source_file": "src/sdk/i18n.ts",
-      "source_location": "L173"
     },
     {
       "id": "src_sdk_i18n_formatmoney",
@@ -1535,6 +1632,42 @@
       "source_location": "L146"
     },
     {
+      "id": "test_dialogs_test_buttons",
+      "label": "buttons()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "buttons()",
+      "source_file": "test/dialogs.test.ts",
+      "source_location": "L7"
+    },
+    {
+      "id": "test_dialogs_test_dialog",
+      "label": "dialog()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "dialog()",
+      "source_file": "test/dialogs.test.ts",
+      "source_location": "L6"
+    },
+    {
+      "id": "test_dialogs_test_submit",
+      "label": "submit()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "submit()",
+      "source_file": "test/dialogs.test.ts",
+      "source_location": "L8"
+    },
+    {
       "id": "src_sdk_status_colors_getstatushexcolor",
       "label": "getStatusHexColor()",
       "_callable": true,
@@ -1545,54 +1678,6 @@
       "norm_label": "getstatushexcolor()",
       "source_file": "src/sdk/status-colors.ts",
       "source_location": "L12"
-    },
-    {
-      "id": "src_sdk_api_client_createapiclient",
-      "label": "createApiClient()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "createapiclient()",
-      "source_file": "src/sdk/api-client.ts",
-      "source_location": "L54"
-    },
-    {
-      "id": "src_sdk_api_client_createapiclient_json",
-      "label": "json()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "json()",
-      "source_file": "src/sdk/api-client.ts",
-      "source_location": "L71"
-    },
-    {
-      "id": "src_sdk_api_client_createapiclient_request",
-      "label": "request()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "request()",
-      "source_file": "src/sdk/api-client.ts",
-      "source_location": "L58"
-    },
-    {
-      "id": "src_sdk_api_client_errorfromresponse",
-      "label": "errorFromResponse()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "errorfromresponse()",
-      "source_file": "src/sdk/api-client.ts",
-      "source_location": "L25"
     },
     {
       "id": "src_sdk_operation_status_el",
@@ -1859,18 +1944,6 @@
       "source_location": "L54"
     },
     {
-      "id": "src_sdk_operations_operationfromresponse",
-      "label": "operationFromResponse()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "operationfromresponse()",
-      "source_file": "src/sdk/operations.ts",
-      "source_location": "L189"
-    },
-    {
       "id": "test_operations_test_at",
       "label": "at()",
       "_callable": true,
@@ -2120,7 +2193,7 @@
       "file_type": "code",
       "norm_label": "base64urlencode()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L43"
+      "source_location": "L83"
     },
     {
       "id": "src_sdk_oidc_pkce_codechallenge",
@@ -2132,7 +2205,19 @@
       "file_type": "code",
       "norm_label": "codechallenge()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L57"
+      "source_location": "L97"
+    },
+    {
+      "id": "src_sdk_oidc_pkce_discoverpaths",
+      "label": "discoverPaths()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "oidc-pkce.ts",
+      "file_type": "code",
+      "norm_label": "discoverpaths()",
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L50"
     },
     {
       "id": "src_sdk_oidc_pkce_exchangecode",
@@ -2144,7 +2229,7 @@
       "file_type": "code",
       "norm_label": "exchangecode()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L120"
+      "source_location": "L165"
     },
     {
       "id": "src_sdk_oidc_pkce_generatecodeverifier",
@@ -2156,7 +2241,7 @@
       "file_type": "code",
       "norm_label": "generatecodeverifier()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L50"
+      "source_location": "L90"
     },
     {
       "id": "src_sdk_oidc_pkce_startauthorization",
@@ -2168,7 +2253,7 @@
       "file_type": "code",
       "norm_label": "startauthorization()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L67"
+      "source_location": "L107"
     },
     {
       "id": "src_sdk_oidc_pkce_tokenclaims",
@@ -2180,7 +2265,7 @@
       "file_type": "code",
       "norm_label": "tokenclaims()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L153"
+      "source_location": "L200"
     },
     {
       "id": "src_sdk_oidc_pkce_tokenexpiryseconds",
@@ -2192,7 +2277,7 @@
       "file_type": "code",
       "norm_label": "tokenexpiryseconds()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L175"
+      "source_location": "L222"
     },
     {
       "id": "src_sdk_oidc_pkce_tokenscopes",
@@ -2204,7 +2289,7 @@
       "file_type": "code",
       "norm_label": "tokenscopes()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L166"
+      "source_location": "L213"
     },
     {
       "id": "src_sdk_oidc_pkce_validatestate",
@@ -2216,7 +2301,7 @@
       "file_type": "code",
       "norm_label": "validatestate()",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L93"
+      "source_location": "L137"
     },
     {
       "id": "test_oidc_pkce_test_b64url",
@@ -2228,7 +2313,7 @@
       "file_type": "code",
       "norm_label": "b64url()",
       "source_file": "test/oidc-pkce.test.ts",
-      "source_location": "L16"
+      "source_location": "L17"
     },
     {
       "id": "test_oidc_pkce_test_jwt",
@@ -2240,7 +2325,7 @@
       "file_type": "code",
       "norm_label": "jwt()",
       "source_file": "test/oidc-pkce.test.ts",
-      "source_location": "L17"
+      "source_location": "L18"
     },
     {
       "id": "index_cxcommons",
@@ -2248,7 +2333,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "code",
       "norm_label": "cxcommons()",
       "source_file": "index.ts",
@@ -2260,7 +2345,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "ApiClient",
+      "community_name": "api-client.ts",
       "file_type": "code",
       "norm_label": ".delete()",
       "source_file": "src/sdk/api-client.ts",
@@ -2272,7 +2357,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "ApiClient",
+      "community_name": "api-client.ts",
       "file_type": "code",
       "norm_label": ".get()",
       "source_file": "src/sdk/api-client.ts",
@@ -2284,7 +2369,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "ApiClient",
+      "community_name": "api-client.ts",
       "file_type": "code",
       "norm_label": ".patch()",
       "source_file": "src/sdk/api-client.ts",
@@ -2296,7 +2381,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "ApiClient",
+      "community_name": "api-client.ts",
       "file_type": "code",
       "norm_label": ".post()",
       "source_file": "src/sdk/api-client.ts",
@@ -2308,7 +2393,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "ApiClient",
+      "community_name": "api-client.ts",
       "file_type": "code",
       "norm_label": ".put()",
       "source_file": "src/sdk/api-client.ts",
@@ -2320,11 +2405,95 @@
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "ApiClient",
+      "community_name": "api-client.ts",
       "file_type": "code",
       "norm_label": ".request()",
       "source_file": "src/sdk/api-client.ts",
       "source_location": "L50"
+    },
+    {
+      "id": "src_sdk_api_client_apirequesterror_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "src/sdk/api-client.ts",
+      "source_location": "L14"
+    },
+    {
+      "id": "src_sdk_api_client_createapiclient",
+      "label": "createApiClient()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "createapiclient()",
+      "source_file": "src/sdk/api-client.ts",
+      "source_location": "L54"
+    },
+    {
+      "id": "src_sdk_api_client_createapiclient_json",
+      "label": "json()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "json()",
+      "source_file": "src/sdk/api-client.ts",
+      "source_location": "L71"
+    },
+    {
+      "id": "src_sdk_api_client_createapiclient_request",
+      "label": "request()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "request()",
+      "source_file": "src/sdk/api-client.ts",
+      "source_location": "L58"
+    },
+    {
+      "id": "src_sdk_api_client_errorfromresponse",
+      "label": "errorFromResponse()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "errorfromresponse()",
+      "source_file": "src/sdk/api-client.ts",
+      "source_location": "L25"
+    },
+    {
+      "id": "src_sdk_api_error_formatapierror",
+      "label": "formatApiError()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "formatapierror()",
+      "source_file": "src/sdk/api-error.ts",
+      "source_location": "L291"
+    },
+    {
+      "id": "src_sdk_operations_operationfromresponse",
+      "label": "operationFromResponse()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "operationfromresponse()",
+      "source_file": "src/sdk/operations.ts",
+      "source_location": "L189"
     },
     {
       "id": "src_sdk_agreement_sig_agreementcanonical",
@@ -2555,6 +2724,18 @@
       "source_location": "L12"
     },
     {
+      "id": "src_sdk_api_error_shortid",
+      "label": "shortId()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "canton-id-view.ts",
+      "file_type": "code",
+      "norm_label": "shortid()",
+      "source_file": "src/sdk/api-error.ts",
+      "source_location": "L126"
+    },
+    {
       "id": "src_sdk_canton_id_classifycantonid",
       "label": "classifyCantonId()",
       "_callable": true,
@@ -2675,6 +2856,18 @@
       "source_location": "L33"
     },
     {
+      "id": "src_sdk_i18n_formatmessage",
+      "label": "formatMessage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "Parser",
+      "file_type": "code",
+      "norm_label": "formatmessage()",
+      "source_file": "src/sdk/i18n.ts",
+      "source_location": "L173"
+    },
+    {
       "id": "src_sdk_i18n_messageparams",
       "label": "messageParams()",
       "_callable": true,
@@ -2783,100 +2976,16 @@
       "source_location": "L85"
     },
     {
-      "id": "src_sdk_api_error_apierrorfromunknown",
-      "label": "apiErrorFromUnknown()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "apierrorfromunknown()",
-      "source_file": "src/sdk/api-error.ts",
-      "source_location": "L438"
-    },
-    {
-      "id": "src_sdk_api_error_isapierror",
-      "label": "isApiError()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "isapierror()",
-      "source_file": "src/sdk/api-error.ts",
-      "source_location": "L284"
-    },
-    {
-      "id": "src_sdk_dialogs_acknowledge",
-      "label": "acknowledge()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "acknowledge()",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L115"
-    },
-    {
       "id": "src_sdk_dialogs_confirmdialog",
       "label": "confirmDialog()",
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "confirmdialog()",
       "source_file": "src/sdk/dialogs.ts",
       "source_location": "L110"
-    },
-    {
-      "id": "src_sdk_dialogs_el",
-      "label": "el()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "el()",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L25"
-    },
-    {
-      "id": "src_sdk_dialogs_notifyerror",
-      "label": "notifyError()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "notifyerror()",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L149"
-    },
-    {
-      "id": "src_sdk_dialogs_notifyinfo",
-      "label": "notifyInfo()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "notifyinfo()",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L166"
-    },
-    {
-      "id": "src_sdk_dialogs_open",
-      "label": "open()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "open()",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L53"
     },
     {
       "id": "src_sdk_dialogs_promptdialog",
@@ -2884,59 +2993,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "promptdialog()",
       "source_file": "src/sdk/dialogs.ts",
       "source_location": "L121"
-    },
-    {
-      "id": "src_sdk_dialogs_region",
-      "label": "region()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "region()",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L133"
-    },
-    {
-      "id": "src_sdk_dialogs_showerrorin",
-      "label": "showErrorIn()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "showerrorin()",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L159"
-    },
-    {
-      "id": "src_sdk_i18n_translator_has",
-      "label": ".has()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": ".has()",
-      "source_file": "src/sdk/i18n.ts",
-      "source_location": "L237"
-    },
-    {
-      "id": "src_sdk_i18n_translator_t",
-      "label": ".t()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": ".t()",
-      "source_file": "src/sdk/i18n.ts",
-      "source_location": "L234"
     },
     {
       "id": "src_sdk_pending_approvals_act",
@@ -2944,7 +3005,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "act()",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -2956,7 +3017,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "actionsfor()",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -2968,7 +3029,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "decide()",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -2980,7 +3041,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "decisionsfor()",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -2992,7 +3053,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "el()",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -3004,7 +3065,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "mountpendingapprovals()",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -3016,7 +3077,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "renderitem()",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -3028,47 +3089,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "renderpendingapprovals()",
       "source_file": "src/sdk/pending-approvals.ts",
       "source_location": "L201"
-    },
-    {
-      "id": "test_dialogs_test_buttons",
-      "label": "buttons()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "buttons()",
-      "source_file": "test/dialogs.test.ts",
-      "source_location": "L7"
-    },
-    {
-      "id": "test_dialogs_test_dialog",
-      "label": "dialog()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "dialog()",
-      "source_file": "test/dialogs.test.ts",
-      "source_location": "L6"
-    },
-    {
-      "id": "test_dialogs_test_submit",
-      "label": "submit()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "submit()",
-      "source_file": "test/dialogs.test.ts",
-      "source_location": "L8"
     },
     {
       "id": "test_pending_approvals_test_dialog",
@@ -3076,7 +3101,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "dialog()",
       "source_file": "test/pending-approvals.test.ts",
@@ -3088,7 +3113,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "submit()",
       "source_file": "test/pending-approvals.test.ts",
@@ -3100,7 +3125,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "tick()",
       "source_file": "test/pending-approvals.test.ts",
@@ -3459,6 +3484,17 @@
       "source_location": "L9"
     },
     {
+      "id": "src_sdk_dialogs",
+      "label": "dialogs.ts",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "dialogs.ts",
+      "source_file": "src/sdk/dialogs.ts",
+      "source_location": "L1"
+    },
+    {
       "id": "src_sdk_i18n",
       "label": "i18n.ts",
       "_origin": "ast",
@@ -3525,6 +3561,17 @@
       "source_location": "L138"
     },
     {
+      "id": "test_dialogs_test",
+      "label": "dialogs.test.ts",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "dialogs.test.ts",
+      "source_file": "test/dialogs.test.ts",
+      "source_location": "L1"
+    },
+    {
       "id": "test_i18n_test",
       "label": "i18n.test.ts",
       "_origin": "ast",
@@ -3536,6 +3583,54 @@
       "source_location": "L1"
     },
     {
+      "id": "docs_components_7_languageswitcher_astro",
+      "label": "7. `LanguageSwitcher.astro`",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "7. `languageswitcher.astro`",
+      "source_file": "docs/COMPONENTS.md",
+      "source_location": "L204"
+    },
+    {
+      "id": "docs_components_component_props_216",
+      "label": "Component Props",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "component props",
+      "source_file": "docs/COMPONENTS.md",
+      "source_location": "L216"
+    },
+    {
+      "id": "docs_components_import_path_210",
+      "label": "Import Path",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "import path",
+      "source_file": "docs/COMPONENTS.md",
+      "source_location": "L210"
+    },
+    {
+      "id": "docs_components_usage_example_224",
+      "label": "Usage Example",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "i18n.ts",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "usage example",
+      "source_file": "docs/COMPONENTS.md",
+      "source_location": "L224"
+    },
+    {
       "id": "readme_internationalization_sdk_i18n_sdk_cx_messages",
       "label": "Internationalization (`sdk/i18n`, `sdk/cx-messages`)",
       "_origin": "ast",
@@ -3545,7 +3640,7 @@
       "node_kind": "heading",
       "norm_label": "internationalization (`sdk/i18n`, `sdk/cx-messages`)",
       "source_file": "README.md",
-      "source_location": "L137"
+      "source_location": "L139"
     },
     {
       "id": "docs_crayola_palette_list",
@@ -3882,17 +3977,6 @@
       "source_location": "L1"
     },
     {
-      "id": "src_sdk_api_client",
-      "label": "api-client.ts",
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "api-client.ts",
-      "source_file": "src/sdk/api-client.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "src_sdk_operation_status",
       "label": "operation-status.ts",
       "_origin": "ast",
@@ -3957,28 +4041,6 @@
       "norm_label": "terminal",
       "source_file": "src/sdk/operations.ts",
       "source_location": "L42"
-    },
-    {
-      "id": "test_api_client_test",
-      "label": "api-client.test.ts",
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "api-client.test.ts",
-      "source_file": "test/api-client.test.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "test_api_client_test_envelope",
-      "label": "envelope",
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "operation-status.ts",
-      "file_type": "code",
-      "norm_label": "envelope",
-      "source_file": "test/api-client.test.ts",
-      "source_location": "L4"
     },
     {
       "id": "test_operations_test",
@@ -4070,17 +4132,6 @@
       "source_location": "L7"
     },
     {
-      "id": "src_components_appshell",
-      "label": "AppShell.astro",
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "oidc-pkce.ts",
-      "file_type": "code",
-      "norm_label": "appshell.astro",
-      "source_file": "src/components/AppShell.astro",
-      "source_location": "L1"
-    },
-    {
       "id": "src_sdk_html",
       "label": "html.ts",
       "_origin": "ast",
@@ -4114,6 +4165,17 @@
       "source_location": "L1"
     },
     {
+      "id": "src_sdk_oidc_pkce_okta_paths",
+      "label": "OKTA_PATHS",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "oidc-pkce.ts",
+      "file_type": "code",
+      "norm_label": "okta_paths",
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L37"
+    },
+    {
       "id": "src_sdk_oidc_pkce_pkce_keys",
       "label": "PKCE_KEYS",
       "_origin": "ast",
@@ -4122,18 +4184,7 @@
       "file_type": "code",
       "norm_label": "pkce_keys",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L21"
-    },
-    {
-      "id": "test_app_shell_test",
-      "label": "app-shell.test.ts",
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "oidc-pkce.ts",
-      "file_type": "code",
-      "norm_label": "app-shell.test.ts",
-      "source_file": "test/app-shell.test.ts",
-      "source_location": "L1"
+      "source_location": "L28"
     },
     {
       "id": "test_html_test",
@@ -4158,6 +4209,28 @@
       "source_location": "L1"
     },
     {
+      "id": "test_oidc_pkce_test_keycloakdoc",
+      "label": "keycloakDoc",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "oidc-pkce.ts",
+      "file_type": "code",
+      "norm_label": "keycloakdoc",
+      "source_file": "test/oidc-pkce.test.ts",
+      "source_location": "L24"
+    },
+    {
+      "id": "test_oidc_pkce_test_nodiscovery",
+      "label": "noDiscovery",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "oidc-pkce.ts",
+      "file_type": "code",
+      "norm_label": "nodiscovery",
+      "source_file": "test/oidc-pkce.test.ts",
+      "source_location": "L22"
+    },
+    {
       "id": "docref_rfc_6749",
       "label": "RFC-6749",
       "_origin": "ast",
@@ -4180,17 +4253,6 @@
       "source_location": "L2"
     },
     {
-      "id": "ref_vitest",
-      "label": "vitest",
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "oidc-pkce.ts",
-      "file_type": "concept",
-      "norm_label": "vitest",
-      "source_file": "package.json",
-      "source_location": "L46"
-    },
-    {
       "id": "readme_sign_in_api_calls_and_markup_sdk_oidc_pkce_sdk_api_client_sdk_html",
       "label": "Sign-in, API calls and markup (`sdk/oidc-pkce`, `sdk/api-client`, `sdk/html`)",
       "_origin": "ast",
@@ -4207,40 +4269,18 @@
       "label": "index.ts",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "code",
       "norm_label": "index.ts",
       "source_file": "index.ts",
       "source_location": "L1"
     },
     {
-      "id": "vitest_config",
-      "label": "vitest.config.ts",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "4. Architecture & Package Exports",
-      "file_type": "code",
-      "norm_label": "vitest.config.ts",
-      "source_file": "vitest.config.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "ref_astro",
-      "label": "astro",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "4. Architecture & Package Exports",
-      "file_type": "concept",
-      "norm_label": "astro",
-      "source_file": "package.json",
-      "source_location": "L38"
-    },
-    {
       "id": "docs_architecture",
       "label": "ARCHITECTURE.md",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "page",
       "norm_label": "architecture.md",
@@ -4252,7 +4292,7 @@
       "label": "1. Design System Tokens (Data Cloud LNF Scale)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "1. design system tokens (data cloud lnf scale)",
@@ -4264,7 +4304,7 @@
       "label": "2. Utility Classes & Glassmorphism",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "2. utility classes & glassmorphism",
@@ -4276,7 +4316,7 @@
       "label": "3. Astro Integration Plugin Mechanics",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "3. astro integration plugin mechanics",
@@ -4288,7 +4328,7 @@
       "label": "4. Zero JS Policy & Theme Persistence",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "4. zero js policy & theme persistence",
@@ -4300,7 +4340,7 @@
       "label": "5. Shared SDK Contracts (errors and ids)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "5. shared sdk contracts (errors and ids)",
@@ -4312,7 +4352,7 @@
       "label": "Architecture & Design System Specification (`cx-platform`)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "architecture & design system specification (`cx-platform`)",
@@ -4324,7 +4364,7 @@
       "label": "Brand Color Palette (`--color-brand-*`)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "brand color palette (`--color-brand-*`)",
@@ -4336,7 +4376,7 @@
       "label": "Plugin Lifecycle Flow",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "plugin lifecycle flow",
@@ -4348,7 +4388,7 @@
       "label": "Source Code (`index.ts`)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "source code (`index.ts`)",
@@ -4360,7 +4400,7 @@
       "label": "Status Color Tokens (`--color-status-*`)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "status color tokens (`--color-status-*`)",
@@ -4372,7 +4412,7 @@
       "label": "COMPONENTS.md",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "page",
       "norm_label": "components.md",
@@ -4384,7 +4424,7 @@
       "label": "CONTRIBUTING.md",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "page",
       "norm_label": "contributing.md",
@@ -4396,7 +4436,7 @@
       "label": "1. Branching & Commit Conventions",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "1. branching & commit conventions",
@@ -4408,7 +4448,7 @@
       "label": "2. Pre-Commit / Pre-Push Checklist",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "2. pre-commit / pre-push checklist",
@@ -4420,7 +4460,7 @@
       "label": "3. Initial Commit & Release Process",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "3. initial commit & release process",
@@ -4432,7 +4472,7 @@
       "label": "Branch Strategy & Pull Request Policy",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "branch strategy & pull request policy",
@@ -4444,7 +4484,7 @@
       "label": "Contributing & Release Guide (`cx-platform`)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "contributing & release guide (`cx-platform`)",
@@ -4456,7 +4496,7 @@
       "label": "Conventional Commits Format",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "conventional commits format",
@@ -4468,7 +4508,7 @@
       "label": "Step 1: Initial Commit Preparation",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "step 1: initial commit preparation",
@@ -4480,7 +4520,7 @@
       "label": "Step 2: Semantic Versioning Policy",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "step 2: semantic versioning policy",
@@ -4492,7 +4532,7 @@
       "label": "DEVELOPMENT.md",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "page",
       "norm_label": "development.md",
@@ -4504,7 +4544,7 @@
       "label": "1. Prerequisites",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "1. prerequisites",
@@ -4516,7 +4556,7 @@
       "label": "2. Directory Structure",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "2. directory structure",
@@ -4528,7 +4568,7 @@
       "label": "3. Installation & Local Building",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "3. installation & local building",
@@ -4540,7 +4580,7 @@
       "label": "4. Downstream Application Integration Workflow",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "4. downstream application integration workflow",
@@ -4552,7 +4592,7 @@
       "label": "5. Verification & Testing Checklist",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "5. verification & testing checklist",
@@ -4564,7 +4604,7 @@
       "label": "Developer Setup & Workflow Guide (`cx-platform`)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "developer setup & workflow guide (`cx-platform`)",
@@ -4576,7 +4616,7 @@
       "label": "Option A: Local File Reference (Recommended for Mono-repo / Workspaces)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "option a: local file reference (recommended for mono-repo / workspaces)",
@@ -4588,7 +4628,7 @@
       "label": "Option B: NPM Link",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "option b: npm link",
@@ -4600,7 +4640,7 @@
       "label": "README.md",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "page",
       "norm_label": "readme.md",
@@ -4612,7 +4652,7 @@
       "label": "1. Problem Statement",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "1. problem statement",
@@ -4624,7 +4664,7 @@
       "label": "2. Strategy",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "2. strategy",
@@ -4636,7 +4676,7 @@
       "label": "3. Goals",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "3. goals",
@@ -4644,71 +4684,47 @@
       "source_location": "L27"
     },
     {
-      "id": "readme_4_architecture_package_exports",
-      "label": "4. Architecture & Package Exports",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "4. Architecture & Package Exports",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "4. architecture & package exports",
-      "source_file": "README.md",
-      "source_location": "L36"
-    },
-    {
       "id": "readme_5_quick_start_integration_guide",
       "label": "5. Quick Start & Integration Guide",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "5. quick start & integration guide",
       "source_file": "README.md",
-      "source_location": "L165"
+      "source_location": "L167"
     },
     {
       "id": "readme_6_developer_documentation_index",
       "label": "6. Developer Documentation Index",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "6. developer documentation index",
       "source_file": "README.md",
-      "source_location": "L245"
+      "source_location": "L247"
     },
     {
       "id": "readme_7_license",
       "label": "7. License",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "7. license",
       "source_file": "README.md",
-      "source_location": "L256"
-    },
-    {
-      "id": "readme_canonical_api_errors_sdk_api_error_sdk_api_error_notice_components_apierrornotice",
-      "label": "Canonical API errors (`sdk/api-error`, `sdk/api-error-notice`, `components/ApiErrorNotice`)",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "4. Architecture & Package Exports",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "canonical api errors (`sdk/api-error`, `sdk/api-error-notice`, `components/apierrornotice`)",
-      "source_file": "README.md",
-      "source_location": "L49"
+      "source_location": "L258"
     },
     {
       "id": "readme_product_cx_commons_platform_vdatacloud_cx_commons",
       "label": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "product cx commons platform (`@vdatacloud/cx-commons`)",
@@ -4720,36 +4736,69 @@
       "label": "Step 1: Install or Link Package",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "step 1: install or link package",
       "source_file": "README.md",
-      "source_location": "L167"
+      "source_location": "L169"
     },
     {
       "id": "readme_step_2_register_the_astro_plugin",
       "label": "Step 2: Register the Astro Plugin",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "step 2: register the astro plugin",
       "source_file": "README.md",
-      "source_location": "L179"
+      "source_location": "L181"
     },
     {
       "id": "readme_step_3_consume_shared_layout_components",
       "label": "Step 3: Consume Shared Layout Components",
       "_origin": "ast",
       "community": 2,
-      "community_name": "4. Architecture & Package Exports",
+      "community_name": "Product CX Commons Platform (`@vdatacloud/cx-commons`)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "step 3: consume shared layout components",
       "source_file": "README.md",
-      "source_location": "L194"
+      "source_location": "L196"
+    },
+    {
+      "id": "src_sdk_api_client",
+      "label": "api-client.ts",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "api-client.ts",
+      "source_file": "src/sdk/api-client.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "test_api_client_test",
+      "label": "api-client.test.ts",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "api-client.test.ts",
+      "source_file": "test/api-client.test.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "test_api_client_test_envelope",
+      "label": "envelope",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "api-client.ts",
+      "file_type": "code",
+      "norm_label": "envelope",
+      "source_file": "test/api-client.test.ts",
+      "source_location": "L4"
     },
     {
       "id": "package",
@@ -5170,6 +5219,50 @@
       "source_location": "L3"
     },
     {
+      "id": "src_components_appshell",
+      "label": "AppShell.astro",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "package.json",
+      "file_type": "code",
+      "norm_label": "appshell.astro",
+      "source_file": "src/components/AppShell.astro",
+      "source_location": "L1"
+    },
+    {
+      "id": "test_app_shell_test",
+      "label": "app-shell.test.ts",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "package.json",
+      "file_type": "code",
+      "norm_label": "app-shell.test.ts",
+      "source_file": "test/app-shell.test.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "vitest_config",
+      "label": "vitest.config.ts",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "package.json",
+      "file_type": "code",
+      "norm_label": "vitest.config.ts",
+      "source_file": "vitest.config.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "ref_astro",
+      "label": "astro",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "package.json",
+      "file_type": "concept",
+      "norm_label": "astro",
+      "source_file": "package.json",
+      "source_location": "L38"
+    },
+    {
       "id": "ref_happy_dom",
       "label": "happy-dom",
       "_origin": "ast",
@@ -5212,6 +5305,17 @@
       "norm_label": "typescript",
       "source_file": "package.json",
       "source_location": "L45"
+    },
+    {
+      "id": "ref_vitest",
+      "label": "vitest",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "package.json",
+      "file_type": "concept",
+      "norm_label": "vitest",
+      "source_file": "package.json",
+      "source_location": "L46"
     },
     {
       "id": "src_sdk_agreement_sig",
@@ -5439,6 +5543,30 @@
       "source_location": "L195"
     },
     {
+      "id": "readme_4_architecture_package_exports",
+      "label": "4. Architecture & Package Exports",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "canton-id-view.ts",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "4. architecture & package exports",
+      "source_file": "README.md",
+      "source_location": "L36"
+    },
+    {
+      "id": "readme_canonical_api_errors_sdk_api_error_sdk_api_error_notice_components_apierrornotice",
+      "label": "Canonical API errors (`sdk/api-error`, `sdk/api-error-notice`, `components/ApiErrorNotice`)",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "canton-id-view.ts",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "canonical api errors (`sdk/api-error`, `sdk/api-error-notice`, `components/apierrornotice`)",
+      "source_file": "README.md",
+      "source_location": "L49"
+    },
+    {
       "id": "readme_canton_ids_sdk_canton_id_sdk_canton_id_view_components_cantonid",
       "label": "Canton ids (`sdk/canton-id`, `sdk/canton-id-view`, `components/CantonId`)",
       "_origin": "ast",
@@ -5511,18 +5639,6 @@
       "source_location": "L137"
     },
     {
-      "id": "docs_components_7_languageswitcher_astro",
-      "label": "7. `LanguageSwitcher.astro`",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "Parser",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "7. `languageswitcher.astro`",
-      "source_file": "docs/COMPONENTS.md",
-      "source_location": "L204"
-    },
-    {
       "id": "docs_components_component_props",
       "label": "Component Props",
       "_origin": "ast",
@@ -5557,18 +5673,6 @@
       "norm_label": "component props",
       "source_file": "docs/COMPONENTS.md",
       "source_location": "L150"
-    },
-    {
-      "id": "docs_components_component_props_216",
-      "label": "Component Props",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "Parser",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "component props",
-      "source_file": "docs/COMPONENTS.md",
-      "source_location": "L216"
     },
     {
       "id": "docs_components_component_props_89",
@@ -5641,18 +5745,6 @@
       "norm_label": "import path",
       "source_file": "docs/COMPONENTS.md",
       "source_location": "L144"
-    },
-    {
-      "id": "docs_components_import_path_210",
-      "label": "Import Path",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "Parser",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "import path",
-      "source_file": "docs/COMPONENTS.md",
-      "source_location": "L210"
     },
     {
       "id": "docs_components_import_path_59",
@@ -5739,18 +5831,6 @@
       "source_location": "L158"
     },
     {
-      "id": "docs_components_usage_example_224",
-      "label": "Usage Example",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "Parser",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "usage example",
-      "source_file": "docs/COMPONENTS.md",
-      "source_location": "L224"
-    },
-    {
       "id": "docs_components_usage_example_71",
       "label": "Usage Example",
       "_origin": "ast",
@@ -5775,22 +5855,11 @@
       "source_location": "L98"
     },
     {
-      "id": "src_sdk_dialogs",
-      "label": "dialogs.ts",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "dialogs.ts",
-      "source_file": "src/sdk/dialogs.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "src_sdk_pending_approvals",
       "label": "pending-approvals.ts",
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "pending-approvals.ts",
       "source_file": "src/sdk/pending-approvals.ts",
@@ -5801,29 +5870,18 @@
       "label": "BUTTON_TONE",
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "button_tone",
       "source_file": "src/sdk/pending-approvals.ts",
       "source_location": "L89"
     },
     {
-      "id": "test_dialogs_test",
-      "label": "dialogs.test.ts",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "dialogs.ts",
-      "file_type": "code",
-      "norm_label": "dialogs.test.ts",
-      "source_file": "test/dialogs.test.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "test_pending_approvals_test",
       "label": "pending-approvals.test.ts",
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "pending-approvals.test.ts",
       "source_file": "test/pending-approvals.test.ts",
@@ -5834,7 +5892,7 @@
       "label": "grant",
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "grant",
       "source_file": "test/pending-approvals.test.ts",
@@ -5845,7 +5903,7 @@
       "label": "ruleCases",
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "code",
       "norm_label": "rulecases",
       "source_file": "test/pending-approvals.test.ts",
@@ -5856,7 +5914,7 @@
       "label": "Pending approvals (`sdk/pending-approvals`)",
       "_origin": "ast",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "pending approvals (`sdk/pending-approvals`)",
@@ -5996,14 +6054,14 @@
       "source_location": "L13"
     },
     {
-      "id": "ref_node_path",
-      "label": "ref_node_path",
+      "id": "ref_node_fs",
+      "label": "ref_node_fs",
       "_origin": "semantic",
       "community": 18,
       "community_name": "push.test.ts",
       "external": true,
       "file_type": "concept",
-      "norm_label": "ref_node_path",
+      "norm_label": "ref_node_fs",
       "source_file": "",
       "type": "external"
     },
@@ -6020,14 +6078,14 @@
       "type": "external"
     },
     {
-      "id": "ref_node_fs",
-      "label": "ref_node_fs",
+      "id": "ref_node_path",
+      "label": "ref_node_path",
       "_origin": "semantic",
       "community": 7,
-      "community_name": "dialogs.ts",
+      "community_name": "pending-approvals.ts",
       "external": true,
       "file_type": "concept",
-      "norm_label": "ref_node_fs",
+      "norm_label": "ref_node_path",
       "source_file": "",
       "type": "external"
     }
@@ -7686,7 +7744,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L59",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -7698,7 +7756,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L53",
+      "source_location": "L93",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce_startauthorization",
+      "target": "src_sdk_oidc_pkce_discoverpaths",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -7710,7 +7780,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L68",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -7722,7 +7792,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L69",
+      "source_location": "L112",
       "weight": 1.0
     },
     {
@@ -7734,7 +7804,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L176",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
@@ -7746,7 +7816,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L167",
+      "source_location": "L214",
       "weight": 1.0
     },
     {
@@ -8526,7 +8596,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "test/oidc-pkce.test.ts",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -8538,7 +8608,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "test/oidc-pkce.test.ts",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -8682,7 +8752,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "test/oidc-pkce.test.ts",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -10646,6 +10716,18 @@
     {
       "source": "test_oidc_pkce_test",
       "target": "src_sdk_oidc_pkce_codechallenge",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "test/oidc-pkce.test.ts",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "test_oidc_pkce_test",
+      "target": "src_sdk_oidc_pkce_discoverpaths",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -13401,7 +13483,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L137",
+      "source_location": "L139",
       "weight": 1.0
     },
     {
@@ -13456,7 +13538,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L167",
+      "source_location": "L169",
       "weight": 1.0
     },
     {
@@ -13467,7 +13549,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L179",
+      "source_location": "L181",
       "weight": 1.0
     },
     {
@@ -13478,7 +13560,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L194",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -13489,7 +13571,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L165",
+      "source_location": "L167",
       "weight": 1.0
     },
     {
@@ -13511,7 +13593,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L245",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -13522,7 +13604,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L256",
+      "source_location": "L258",
       "weight": 1.0
     },
     {
@@ -15430,7 +15512,7 @@
     },
     {
       "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_exchangeoptions",
+      "target": "src_sdk_oidc_pkce_startauthorization",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -15441,123 +15523,13 @@
     },
     {
       "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_exchangecode",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L120",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_tokenclaims",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L153",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_tokenscopes",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L166",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_tokenexpiryseconds",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L175",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_pkce_keys",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L21",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_authorizationrequest",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L28",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_base64urlencode",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L43",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_generatecodeverifier",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L50",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_codechallenge",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L57",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
-      "target": "src_sdk_oidc_pkce_startauthorization",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L67",
-      "weight": 1.0
-    },
-    {
-      "source": "src_sdk_oidc_pkce",
       "target": "src_sdk_oidc_pkce_validatestate",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L93",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -15568,7 +15540,150 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/sdk/oidc-pkce.ts",
-      "source_location": "L99",
+      "source_location": "L143",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_exchangeoptions",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L151",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_exchangecode",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L165",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_tokenclaims",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L200",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_tokenscopes",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L213",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_tokenexpiryseconds",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L222",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_pkce_keys",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_okta_paths",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_endpointpaths",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_discoverpaths",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_authorizationrequest",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_base64urlencode",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L83",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_generatecodeverifier",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L90",
+      "weight": 1.0
+    },
+    {
+      "source": "src_sdk_oidc_pkce",
+      "target": "src_sdk_oidc_pkce_codechallenge",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sdk/oidc-pkce.ts",
+      "source_location": "L97",
       "weight": 1.0
     },
     {
@@ -16327,7 +16442,29 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "test/oidc-pkce.test.ts",
-      "source_location": "L16",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "test_oidc_pkce_test",
+      "target": "test_oidc_pkce_test_nodiscovery",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "test/oidc-pkce.test.ts",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "test_oidc_pkce_test",
+      "target": "test_oidc_pkce_test_keycloakdoc",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "test/oidc-pkce.test.ts",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -16877,7 +17014,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L249",
+      "source_location": "L251",
       "weight": 1.0
     },
     {
@@ -16888,7 +17025,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L250",
+      "source_location": "L252",
       "weight": 1.0
     },
     {
@@ -16899,7 +17036,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L251",
+      "source_location": "L253",
       "weight": 1.0
     },
     {
@@ -16910,7 +17047,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L252",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -17174,7 +17311,7 @@
       "confidence_score": 0.95,
       "context": "ApiRequestError",
       "source_file": "README.md",
-      "source_location": "L133",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -17222,7 +17359,7 @@
       "confidence_score": 0.95,
       "context": "acknowledge",
       "source_file": "README.md",
-      "source_location": "L160",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -17282,7 +17419,7 @@
       "confidence_score": 0.95,
       "context": "chooseLocale()",
       "source_file": "README.md",
-      "source_location": "L149",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -17306,7 +17443,7 @@
       "confidence_score": 0.95,
       "context": "confirmDialog",
       "source_file": "README.md",
-      "source_location": "L160",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -17346,6 +17483,18 @@
       "weight": 1.0
     },
     {
+      "source": "readme_sign_in_api_calls_and_markup_sdk_oidc_pkce_sdk_api_client_sdk_html",
+      "target": "src_sdk_oidc_pkce_discoverpaths",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "discoverPaths",
+      "source_file": "README.md",
+      "source_location": "L130",
+      "weight": 1.0
+    },
+    {
       "source": "readme_internationalization_sdk_i18n_sdk_cx_messages",
       "target": "src_sdk_i18n_documentlocale",
       "relation": "references",
@@ -17354,7 +17503,7 @@
       "confidence_score": 0.95,
       "context": "documentLocale()",
       "source_file": "README.md",
-      "source_location": "L150",
+      "source_location": "L152",
       "weight": 1.0
     },
     {
@@ -17402,7 +17551,7 @@
       "confidence_score": 0.95,
       "context": "errorFromResponse",
       "source_file": "README.md",
-      "source_location": "L133",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -17414,7 +17563,7 @@
       "confidence_score": 0.95,
       "context": "esc",
       "source_file": "README.md",
-      "source_location": "L135",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -17426,7 +17575,7 @@
       "confidence_score": 0.95,
       "context": "exchangeCode",
       "source_file": "README.md",
-      "source_location": "L130",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -17438,7 +17587,7 @@
       "confidence_score": 0.95,
       "context": "formDialog",
       "source_file": "README.md",
-      "source_location": "L160",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -17450,7 +17599,7 @@
       "confidence_score": 0.95,
       "context": "formatDate",
       "source_file": "README.md",
-      "source_location": "L152",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -17462,7 +17611,7 @@
       "confidence_score": 0.95,
       "context": "formatDateTime",
       "source_file": "README.md",
-      "source_location": "L152",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -17474,7 +17623,7 @@
       "confidence_score": 0.95,
       "context": "formatMoney",
       "source_file": "README.md",
-      "source_location": "L151",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -17486,7 +17635,7 @@
       "confidence_score": 0.95,
       "context": "formatNumber",
       "source_file": "README.md",
-      "source_location": "L151",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -17498,7 +17647,7 @@
       "confidence_score": 0.95,
       "context": "formatRelativeTime",
       "source_file": "README.md",
-      "source_location": "L152",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -17510,7 +17659,7 @@
       "confidence_score": 0.95,
       "context": "fragment",
       "source_file": "README.md",
-      "source_location": "L135",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -17582,7 +17731,7 @@
       "confidence_score": 0.95,
       "context": "localeCookie()",
       "source_file": "README.md",
-      "source_location": "L149",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -17594,7 +17743,7 @@
       "confidence_score": 0.95,
       "context": "notifyError",
       "source_file": "README.md",
-      "source_location": "L160",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -17606,7 +17755,7 @@
       "confidence_score": 0.95,
       "context": "notifyInfo",
       "source_file": "README.md",
-      "source_location": "L161",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -17654,7 +17803,7 @@
       "confidence_score": 0.95,
       "context": "promptDialog",
       "source_file": "README.md",
-      "source_location": "L160",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -17678,7 +17827,7 @@
       "confidence_score": 0.95,
       "context": "renderApiErrorNotice",
       "source_file": "README.md",
-      "source_location": "L156",
+      "source_location": "L158",
       "weight": 1.0
     },
     {
@@ -17750,7 +17899,7 @@
       "confidence_score": 0.95,
       "context": "showErrorIn",
       "source_file": "README.md",
-      "source_location": "L161",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -17774,7 +17923,7 @@
       "confidence_score": 0.95,
       "context": "tokenClaims",
       "source_file": "README.md",
-      "source_location": "L130",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -17786,7 +17935,7 @@
       "confidence_score": 0.95,
       "context": "tokenExpirySeconds",
       "source_file": "README.md",
-      "source_location": "L130",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -17798,7 +17947,7 @@
       "confidence_score": 0.95,
       "context": "tokenScopes",
       "source_file": "README.md",
-      "source_location": "L130",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -17822,10 +17971,10 @@
       "confidence_score": 0.95,
       "context": "validateState",
       "source_file": "README.md",
-      "source_location": "L129",
+      "source_location": "L132",
       "weight": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "1ba963b73f73c091953401fa9749964670a8b891"
+  "built_at_commit": "1e41a1c209139b2877aa176de4b27debbe5f3850"
 }
