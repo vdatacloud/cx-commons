@@ -125,9 +125,11 @@ token goes in the `Authorization` header (never `EventSource`, never a token in 
 
 Shared by the escrow portal and the operator console (daml-escrow PLAN.md Phase 104).
 
-- `sdk/oidc-pkce`: Authorization Code + PKCE against Okta or the dev issuer (daml-escrow-commons `devoidc`):
-  `startAuthorization` (stores verifier, state, issuer, client; returns the authorize URL), `validateState` (one use),
-  `exchangeCode`; `tokenScopes`, `tokenExpirySeconds`, `tokenClaims` for display only (servers enforce from the
+- `sdk/oidc-pkce`: Authorization Code + PKCE against any issuer with a discovery document (Keycloak, Okta, the
+  dev issuer daml-escrow-commons `devoidc`). `startAuthorization` reads the issuer's
+  `/.well-known/openid-configuration` for the authorize and token endpoints (`discoverPaths`; only endpoints under
+  the issuer, else Okta's paths; a passed `authorizePath` skips it), stores verifier, state, issuer, client and token
+  path, and returns the authorize URL. `validateState` (one use), `exchangeCode` (at the stored token path); `tokenScopes`, `tokenExpirySeconds`, `tokenClaims` for display only (servers enforce from the
   verified token). Which scopes to ask for and the app's session store stay in the app.
 - `sdk/api-client`: `createApiClient({ baseUrl, token, onError })` sends the bearer token and JSON, and throws
   `ApiRequestError` (the parsed envelope, for `ApiErrorNotice`) on any refusal; `errorFromResponse` for apps that call
